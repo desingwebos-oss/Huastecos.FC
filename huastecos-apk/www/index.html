@@ -118,6 +118,7 @@ button{font-family:inherit}
 @keyframes spark{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-105vh);opacity:0}}
 #intro .skip{position:absolute;bottom:18px;font-size:11px;letter-spacing:2px;color:rgba(143,176,240,.55)}
 @media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+.fc-info{background:#070f24;border:1px solid #1e3a7a;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:12px;color:#cfe0ff;line-height:1.6}.fc-info b{display:block;color:#D4AF37;margin-bottom:2px;font-size:13px}.fc-foco{margin-top:4px;color:#8fb0f0;font-size:11px}
 .pstat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
 .pstat-grid div{background:#070f24;border:1px solid #1e3a7a;border-radius:10px;padding:8px 2px;text-align:center}
 .pstat-grid b{display:block;font-size:20px;color:#D4AF37}
@@ -308,8 +309,34 @@ function fotoDe(j){
 }
 function iniciales(n){return String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0).toUpperCase()).join('');}
 function avatarHtml(j,size){const f=fotoDe(j);return `<span class="avatar" style="--s:${cleanNum(size||28,200)}px"><b>${esc(iniciales(j.nombre))}</b>${f?`<img src="${escAttr(f)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;}
+function calcOvr(j,st){
+  const id=String(j.id), g=grupoPos(j.pos);
+  const ord=partidos.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+  const jug=partidos.filter(p=>(p.actuaciones||[]).some(a=>String(a.jugadorId)===id));
+  const n=jug.length;
+  const gf=jug.reduce((t,p)=>t+(+p.gf||0),0), gc=jug.reduce((t,p)=>t+(+p.gc||0),0);
+  const cs=jug.filter(p=>(+p.gc||0)===0).length;
+  const gfPG=n?gf/n:0, gcPG=n?gc/n:0, csP=n?cs/n:0, gPG=n?st.goles/n:0, aPG=n?st.asist/n:0;
+  let raw;
+  if(g==='POR') raw=60+(2-gcPG)*12+csP*10+(gfPG-1.5)*1;
+  else if(g==='DEF') raw=60+(2-gcPG)*8+csP*8+(gfPG-1.5)*2+gPG*8+aPG*5;
+  else if(g==='MED') raw=60+aPG*20+gPG*12+(gfPG-1.5)*5+(2-gcPG)*2;
+  else raw=60+gPG*20+aPG*8+(gfPG-1.5)*4+(2-gcPG)*1;
+  const delta=n?(raw-60)*(n/(n+2)):0;
+  const ult=ord.slice(0,4), jugUlt=ult.filter(p=>(p.actuaciones||[]).some(a=>String(a.jugadorId)===id)).length;
+  const desg=ult.length?jugUlt/ult.length:0, penDes=Math.round(desg*3);
+  const penTar=st.am*1+st.ro*3;
+  const ovr=Math.max(40,Math.min(99,Math.round(60+delta-penDes-penTar)));
+  return {ovr,g,n,gfPG,gcPG,csP,cs,jugUlt,ult:ult.length,penDes,penTar};
+}
+function fichaInfo(R){
+  if(!R.n) return '<div class="fc-info">Aún sin partidos: el número se calcula cuando juegue.</div>';
+  const f=x=>(Math.round(x*10)/10).toFixed(1);
+  const foco={POR:'Pesa más: goles en contra y porterías en cero.',DEF:'Pesa más: goles en contra y porterías en cero.',MED:'Pesa más: asistencias y goles a favor del equipo.',DEL:'Pesa más: sus goles y los goles a favor del equipo.'}[R.g]||'';
+  return `<div class="fc-info"><b>¿Cómo se calcula el ${R.ovr}?</b><div>⚽ Goles a favor con él en cancha: ${f(R.gfPG)} por partido</div><div>🧱 Goles en contra con él en cancha: ${f(R.gcPG)} por partido</div><div>🧤 Porterías en cero: ${R.cs} de ${R.n}</div><div>🔋 Desgaste: jugó ${R.jugUlt} de los últimos ${R.ult} partidos (−${R.penDes})</div>${R.penTar?`<div>🟨 Tarjetas: −${R.penTar}</div>`:''}<div class="fc-foco">${foco}</div></div>`;
+}
 function fichaHtml(j,st){
-  const ovr=Math.max(40,Math.min(99,Math.round(60+st.goles*3+st.asist*2+st.pj*1.5-st.am-st.ro*3)));
+  const R=calcOvr(j,st); const ovr=R.ovr;
   const partes=String(j.nombre||'').trim().split(/\s+/); const ap=(partes.length>1?partes[partes.length-1]:partes[0])||'';
   const f=fotoDe(j);
   const foto=`<b>${esc(iniciales(j.nombre))}</b>`+(f?`<img src="${escAttr(f)}" alt="" onerror="this.remove()">`:'');
@@ -321,7 +348,7 @@ function fichaHtml(j,st){
     <div class="fc-name">${esc(ap.toUpperCase())}</div>
     <div class="fc-stats"><div class="fc-col">${row(st.pj,'PJ')}${row(st.goles,'GOL')}${row(st.asist,'AST')}</div><i></i><div class="fc-col">${row(st.goles+st.asist,'G+A')}${row(st.am,'AMA')}${row(st.ro,'ROJ')}</div></div>
     <div class="fc-dorsal">#${esc(j.dorsal)}</div>
-  </div></div>`;
+  </div></div>${fichaInfo(R)}`;
 }
 function nombreLink(j,txt){return `<span class="jug-link" data-jug-stats="${escAttr(j.id)}" title="${escAttr(j.nombre)}">${esc(txt||nombreCorto(j.nombre))}</span>`;}
 function statsJugador(id){let pj=0,goles=0,asist=0,am=0,ro=0;partidos.forEach(p=>{let a=(p.actuaciones||[]).find(x=>String(x.jugadorId)===String(id));if(a){pj++;goles+=+a.goles||0;asist+=+a.asist||0;am+=+a.amarillas||0;ro+=+a.rojas||0}});return{pj,goles,asist,am,ro}}

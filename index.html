@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Huastecos FC">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="manifest" href="manifest.json">
-<title>Huastecos F.C - Index</title>
+<title>Huastecos FC</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 .goles-head{background:transparent;border:none;font-size:11px;font-weight:800;color:#D4AF37;text-align:center;min-height:auto}
@@ -153,7 +153,7 @@ canvas.draw{position:absolute;inset:0;width:100%;height:100%;z-index:5;touch-act
 <body>
 <div id="installBanner" style="display:none;background:linear-gradient(135deg,#D4AF37,#b8860b);color:#0a1e4a;padding:10px 14px;font-weight:800;font-size:13px;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:200"><span id="installText">📲 Instala Huastecos FC en tu celular</span><span style="display:flex;gap:8px"><button id="installBtn" style="background:#0a1e4a;color:#fff;border:none;border-radius:10px;padding:8px 14px;font-weight:800">Instalar</button><button onclick="document.getElementById('installBanner').style.display='none';try{localStorage.setItem('huastecos_instal_dismiss',Date.now().toString())}catch(e){}" style="background:transparent;border:none;font-weight:900;font-size:16px">✕</button></span></div>
 <div class="header"><div class="header-top"><div class="logo-wrap"><img src="logo.png" class="logo-img" alt="Huastecos FC" onerror="this.style.display='none';document.getElementById('logoFb').style.display='flex'"><div id="logoFb" class="logo-fallback" style="display:none">HFC</div><div class="title-block"><h1>HUASTECOS FC</h1><p><span class="dot-live"></span> DEJATE DE PUTERIAS • TEMPORADA 2026</p></div></div><div style="display:flex;gap:6px"><button class="btn btn-ghost" id="btnAdmin" style="padding:8px 12px;min-height:38px" onclick="openModal('admin')">🔒</button><button class="btn btn-gold" style="padding:8px 12px;min-height:38px" onclick="openModal('addPlayer')">➕ Jugador</button></div></div></div>
-<div id="nubeStatus" onclick="forzarRecargaNube()" style="display:none"></div>
+
 <div class="stats-carousel" id="statsBar"></div>
 <div class="dots" id="statsDots"><i class="on"></i><i></i><i></i><i></i></div>
 <div class="container">
@@ -237,7 +237,7 @@ function esDemoActual(){ return jugadores.length===14 && partidos.length===0 && 
 let guardadoPendiente=0, sucioLocal=false, ultimoLocalTs=0;
 function fixPts(gf,gc,pt){ gf=+gf||0; gc=+gc||0; pt=+pt||0; if(gf===gc && pt<2) return 2; return pt; }
 function puntosDe(p){ if(!p) return 0; const gf=+p.gf||0, gc=+p.gc||0; if(p.puntos!=null && p.puntos!=='') return fixPts(gf,gc,p.puntos); return gf>gc?3:(gf===gc?2:0); }
-function save(){safeSet('huastecos_jugadores_v2',jugadores);safeSet('huastecos_partidos_v2',partidos);safeSet('huastecos_pagos',pagos);safeSet('huastecos_jugadas',jugadasGuardadas); if(isAdmin() && !esDemoActual()){guardadoPendiente++; ultimoLocalTs=Date.now(); sucioLocal=true; fetch(SHEETS_API_URL,{method:'POST',body:JSON.stringify({key:adminKey,action:'syncAll',jugadores,partidos,pagos,jugadas:jugadasGuardadas})}).then(r=>r.json()).then(d=>{if(d&&d.error){toast('⛔ No se pudo guardar. Intenta de nuevo.'); if(/autorizado/i.test(String(d.error))){adminVerificado=false; try{sessionStorage.removeItem('huastecos_admin_ok');}catch(e){}}} else if(d&&d.ok){sucioLocal=false; toast('✅ Guardado');}}).catch(()=>{toast('⚠ Sin conexión. Se guardará en cuanto regrese.');}).finally(()=>{guardadoPendiente=Math.max(0,guardadoPendiente-1); ultimoLocalTs=Date.now();});}}
+function save(){safeSet('huastecos_jugadores_v2',jugadores);safeSet('huastecos_partidos_v2',partidos);safeSet('huastecos_pagos',pagos);safeSet('huastecos_jugadas',jugadasGuardadas); if(isAdmin() && !esDemoActual()){guardadoPendiente++; ultimoLocalTs=Date.now(); sucioLocal=true; fetch(SHEETS_API_URL,{method:'POST',body:JSON.stringify({key:adminKey,action:'syncAll',jugadores,partidos,pagos,jugadas:jugadasGuardadas})}).then(r=>r.json()).then(d=>{if(d&&d.error){toast('No se pudo guardar, intenta de nuevo'); if(/autorizado/i.test(String(d.error))){adminVerificado=false; try{sessionStorage.removeItem('huastecos_admin_ok');}catch(e){}}} else if(d&&d.ok){sucioLocal=false; toast('Listo ✅');}}).catch(()=>{toast('Sin internet, intenta de nuevo');}).finally(()=>{guardadoPendiente=Math.max(0,guardadoPendiente-1); ultimoLocalTs=Date.now();});}}
 const FOTOS=[
   {test:j=>normN(j.nombre).includes('carlos bonifacio'), src:'fotos/carlos.jpg'},
 ];
@@ -282,7 +282,7 @@ function closeEstrategia(){document.getElementById('estrategiaFS').classList.rem
 function closeEstrategiaTo(t){document.getElementById('estrategiaFS').classList.remove('show');document.body.style.overflow='';switchTab(t)}
 function openModal(type,data=null){const o=document.getElementById('modalOverlay');const tt=document.getElementById('modalTitle');const bd=document.getElementById('modalBody');let html='';
 if(['addPlayer','addPago','addMatch','partidoStats'].includes(type)&&!isAdmin()){type='admin'}
-if(type==='admin'){tt.textContent=isAdmin()?'Administrador':'Acceso administrador';html=isAdmin()?`<div style="text-align:center"><div style="font-size:44px">🔓</div><p style="margin:10px 0">Modo administrador activo</p><button class="btn btn-ghost" onclick="cerrarAdmin()">Cerrar sesión admin</button></div>`:`<div class="form-group"><label>Clave</label><input id="m_adminKey" type="password" placeholder="Escribe la clave" autocomplete="off"></div><button class="btn btn-gold" style="width:100%" onclick="loginAdmin()">Entrar</button>`}
+if(type==='admin'){tt.textContent=isAdmin()?'Admin':'Entrar';html=isAdmin()?`<div style="text-align:center"><div style="font-size:44px">🔓</div><p style="margin:10px 0">Ya puedes editar</p><button class="btn btn-ghost" onclick="cerrarAdmin()">Salir</button></div>`:`<div class="form-group"><label>Clave</label><input id="m_adminKey" type="password" placeholder="Escribe la clave" autocomplete="off"></div><button class="btn btn-gold" style="width:100%" onclick="loginAdmin()">Entrar</button>`}
 if(type==='jugadorStats'){let j=jugadores.find(x=>String(x.id)===String(data)); if(!j){toast('Jugador no encontrado');return;} let st=statsJugador(j.id); tt.textContent=j.nombre; let det=partidos.filter(p=>(p.actuaciones||[]).some(a=>String(a.jugadorId)===String(j.id))).map(p=>{let a=p.actuaciones.find(x=>String(x.jugadorId)===String(j.id));return `<div class="row"><div style="flex:1"><b>${esc(p.rival)} • ${cleanNum(p.gf,99)} - ${cleanNum(p.gc,99)}</b><br><span>${esc(p.fecha)}</span></div><span style="font-size:12px">⚽ ${cleanNum(a.goles,99)} &nbsp;🎯 ${cleanNum(a.asist,99)}${cleanNum(a.amarillas,99)?' &nbsp;🟨 '+cleanNum(a.amarillas,99):''}${cleanNum(a.rojas,99)?' &nbsp;🟥 '+cleanNum(a.rojas,99):''}</span></div>`}).join(''); html=`<div style="text-align:center">${avatarHtml(j,110)}<div style="margin-top:6px"><span class="num-badge">${esc(j.dorsal)}</span>${posBadge(j.pos)}</div></div><div class="pstat-grid"><div><b>${st.pj}</b><span>PJ</span></div><div><b>${st.goles}</b><span>⚽ Goles</span></div><div><b>${st.asist}</b><span>🎯 Asist.</span></div><div><b>${st.am}</b><span>🟨</span></div><div><b>${st.ro}</b><span>🟥</span></div></div>`+(det||'<p style="text-align:center;font-size:12px;color:#8fb0f0">Aún sin partidos registrados.</p>')}
 if(type==='addPlayer'){tt.textContent='Agregar Jugador';html=`<div class="form-group"><label>Nombre</label><input id="m_nombre" placeholder="Ej: Carlos BA" maxlength="40"></div><div class="form-group"><label>Dorsal</label><input id="m_dorsal" type="number" placeholder="10"></div><div class="form-group"><label>Posición</label><select id="m_pos"><option>POR</option><option>DEF</option><option>MED</option><option>DEL</option></select></div><button class="btn btn-gold" style="width:100%" onclick="guardarJugador()">Guardar</button>`}
 if(type==='addMatch'){tt.textContent='Nuevo Partido';html=`<div class="form-group"><label>Fecha</label><input id="m_fecha" type="date" value="${new Date().toISOString().split('T')[0]}"></div><div class="form-group"><label>Rival</label><input id="m_rival" placeholder="Rival" maxlength="40"></div><div class="form-group"><label>Goles a favor</label><input id="m_gf" type="number" value="0"></div><div class="form-group"><label>Goles en contra</label><input id="m_gc" type="number" value="0"></div><button class="btn btn-gold" style="width:100%" onclick="guardarPartido()">Guardar</button>`}
@@ -290,7 +290,7 @@ if(type==='addPago'){tt.textContent='Registrar Pago';html=`<div class="form-grou
 if(type==='partidoStats'){let p=partidos.find(x=>String(x.id)===String(data)); if(!p){toast('Partido no encontrado');return;} tt.textContent='Anotar Goles • '+cleanStr(p.rival,40);html=`<div style="font-size:11px;color:#D4AF37;margin-bottom:8px">Marca PJ y anota goles / asist / tarjetas</div><div class="goles-row goles-head"><span>Jugador</span><span>PJ</span><span>⚽</span><span>🎯</span><span>🟨</span><span>🟥</span></div>`+jugadores.map(j=>{let a=(p.actuaciones||[]).find(x=>String(x.jugadorId)===String(j.id))||{};return `<div class="goles-row"><span style="font-size:11px;font-weight:700" title="${escAttr(j.nombre)}">${esc(nombreCorto(j.nombre))}</span><input type="checkbox" data-pj="${escAttr(j.id)}" ${pjDe(a)&&a.jugadorId?'checked':''}><input type="number" data-g="${escAttr(j.id)}" value="${cleanNum(a.goles,99)}"><input type="number" data-a="${escAttr(j.id)}" value="${cleanNum(a.asist,99)}"><input type="number" data-am="${escAttr(j.id)}" value="${cleanNum(a.amarillas,99)}"><input type="number" data-ro="${escAttr(j.id)}" value="${cleanNum(a.rojas,99)}"></div>`}).join('')+`<button class="btn btn-gold" style="width:100%;margin-top:10px" data-guardar-stats="${escAttr(p.id)}">Guardar Estadística</button>`}
 bd.innerHTML=html;o.classList.add('show')}
 function closeModal(){document.getElementById('modalOverlay').classList.remove('show')}
-function cerrarAdmin(){adminKey='';adminVerificado=false;try{sessionStorage.removeItem('huastecos_admin_key');sessionStorage.removeItem('huastecos_admin_ok');}catch(e){}document.getElementById('btnAdmin').textContent='🔒';closeModal();toast('Sesión admin cerrada')}
+function cerrarAdmin(){adminKey='';adminVerificado=false;try{sessionStorage.removeItem('huastecos_admin_key');sessionStorage.removeItem('huastecos_admin_ok');}catch(e){}document.getElementById('btnAdmin').textContent='🔒';closeModal();toast('Listo')}
 async function verificarAdminAlCargar(){
   if(!adminKeyPendiente) return;
   try{
@@ -309,11 +309,11 @@ async function verificarAdminAlCargar(){
     adminKey=''; adminVerificado=false;
   }
 }
-async function loginAdmin(){const inp=document.getElementById('m_adminKey'); const clave=(inp?inp.value:'').trim(); if(!clave){toast('Escribe la clave');return;} toast('Verificando…'); try{const r=await fetch(SHEETS_API_URL,{method:'POST',body:JSON.stringify({key:clave,action:'checkKey'})}); const d=await r.json(); if(d&&d.ok){adminKey=clave; adminVerificado=true; try{sessionStorage.setItem('huastecos_admin_key',clave); sessionStorage.setItem('huastecos_admin_ok','1');}catch(e){} document.getElementById('btnAdmin').textContent='🔓'; closeModal(); toast('✅ Admin verificado');} else {adminKey=''; adminVerificado=false; try{sessionStorage.removeItem('huastecos_admin_key'); sessionStorage.removeItem('huastecos_admin_ok');}catch(e){} toast('⛔ Clave incorrecta');}}catch(e){toast('Error de conexión');}}
+async function loginAdmin(){const inp=document.getElementById('m_adminKey'); const clave=(inp?inp.value:'').trim(); if(!clave){toast('Escribe la clave');return;} toast('Entrando...'); try{const r=await fetch(SHEETS_API_URL,{method:'POST',body:JSON.stringify({key:clave,action:'checkKey'})}); const d=await r.json(); if(d&&d.ok){adminKey=clave; adminVerificado=true; try{sessionStorage.setItem('huastecos_admin_key',clave); sessionStorage.setItem('huastecos_admin_ok','1');}catch(e){} document.getElementById('btnAdmin').textContent='🔓'; closeModal(); toast('Listo ✅');} else {adminKey=''; adminVerificado=false; try{sessionStorage.removeItem('huastecos_admin_key'); sessionStorage.removeItem('huastecos_admin_ok');}catch(e){} toast('Clave incorrecta');}}catch(e){toast('Sin internet, intenta de nuevo');}}
 function guardarJugador(){if(!isAdmin()){openModal('admin');return;} let n=cleanStr(document.getElementById('m_nombre').value,40);if(!n){toast('Escribe nombre');return}jugadores.push({id:Date.now().toString(),nombre:n,dorsal:String(cleanNum(document.getElementById('m_dorsal').value,99)||'0'),pos:grupoPos(document.getElementById('m_pos').value)});save();renderAll();renderBanca();closeModal();toast('✅ Jugador agregado')}
 function guardarPartido(){if(!isAdmin()){openModal('admin');return;} let gf=cleanNum(document.getElementById('m_gf').value,99),gc=cleanNum(document.getElementById('m_gc').value,99);partidos.unshift({id:Date.now().toString(),fecha:cleanStr(document.getElementById('m_fecha').value,10),rival:cleanStr(document.getElementById('m_rival').value,40)||'Rival',gf,gc,puntos:gf>gc?3:gf===gc?2:0,resultado:'',actuaciones:[]});save();renderAll();closeModal();toast('✅ Partido guardado')}
 function guardarPago(){if(!isAdmin()){openModal('admin');return;} const jugId=cleanId(document.getElementById('m_jug').value); if(!jugId)return; pagos.push({id:Date.now().toString(),jugadorId:jugId,cantidad:cleanNum(document.getElementById('m_cant').value,20)||1,fecha:cleanStr(document.getElementById('m_fechaP').value,10)});save();renderAll();closeModal();toast('✅ Pago registrado')}
-function guardarStats(pid){if(!isAdmin()){toast('🔒 Entra como administrador para guardar');return;} pid=cleanId(pid); if(!pid)return; let p=partidos.find(x=>String(x.id)===String(pid)); if(!p)return; p.actuaciones=jugadores.filter(j=>{const q=(sel)=>cleanNum(document.querySelector(`[${sel}="${CSS.escape(j.id)}"]`)?.value,99); const el=document.querySelector(`[data-pj="${CSS.escape(j.id)}"]`); return (el&&el.checked)||q('data-g')>0||q('data-a')>0||q('data-am')>0||q('data-ro')>0;}).map(j=>({jugadorId:j.id,pj:true,goles:cleanNum(document.querySelector(`[data-g="${CSS.escape(j.id)}"]`)?.value,99),asist:cleanNum(document.querySelector(`[data-a="${CSS.escape(j.id)}"]`)?.value,99),amarillas:cleanNum(document.querySelector(`[data-am="${CSS.escape(j.id)}"]`)?.value,99),rojas:cleanNum(document.querySelector(`[data-ro="${CSS.escape(j.id)}"]`)?.value,99)}));save();renderAll();closeModal();toast('✅ Estadística guardada')}
+function guardarStats(pid){if(!isAdmin()){toast('Entra para guardar');return;} pid=cleanId(pid); if(!pid)return; let p=partidos.find(x=>String(x.id)===String(pid)); if(!p)return; p.actuaciones=jugadores.filter(j=>{const q=(sel)=>cleanNum(document.querySelector(`[${sel}="${CSS.escape(j.id)}"]`)?.value,99); const el=document.querySelector(`[data-pj="${CSS.escape(j.id)}"]`); return (el&&el.checked)||q('data-g')>0||q('data-a')>0||q('data-am')>0||q('data-ro')>0;}).map(j=>({jugadorId:j.id,pj:true,goles:cleanNum(document.querySelector(`[data-g="${CSS.escape(j.id)}"]`)?.value,99),asist:cleanNum(document.querySelector(`[data-a="${CSS.escape(j.id)}"]`)?.value,99),amarillas:cleanNum(document.querySelector(`[data-am="${CSS.escape(j.id)}"]`)?.value,99),rojas:cleanNum(document.querySelector(`[data-ro="${CSS.escape(j.id)}"]`)?.value,99)}));save();renderAll();closeModal();toast('✅ Estadística guardada')}
 const FORM={'11':{'4-4-2':[[50,92],[15,72],[38,72],[62,72],[85,72],[15,45],[38,45],[62,45],[85,45],[35,22],[65,22]],'4-3-3':[[50,92],[15,72],[38,72],[62,72],[85,72],[30,48],[50,44],[70,48],[20,20],[50,16],[80,20]],'4-2-3-1':[[50,92],[15,72],[38,72],[62,72],[85,72],[38,52],[62,52],[25,34],[50,30],[75,34],[50,16]],'3-5-2':[[50,92],[25,72],[50,74],[75,72],[15,48],[38,46],[50,52],[62,46],[85,48],[38,20],[62,20]],'3-4-3':[[50,92],[25,72],[50,74],[75,72],[15,48],[38,46],[62,46],[85,48],[20,20],[50,16],[80,20]],'5-3-2':[[50,92],[10,68],[30,74],[50,74],[70,74],[90,68],[30,46],[50,44],[70,46],[38,20],[62,20]],'4-5-1':[[50,92],[15,72],[38,72],[62,72],[85,72],[15,46],[38,46],[50,42],[62,46],[85,46],[50,18]]},'7':{'2-3-1':[[50,92],[30,70],[70,70],[25,48],[50,44],[75,48],[50,20]],'3-2-1':[[50,92],[25,70],[50,72],[75,70],[35,46],[65,46],[50,20]],'2-2-2':[[50,92],[30,70],[70,70],[30,46],[70,46],[30,20],[70,20]],'3-1-2':[[50,92],[25,70],[50,72],[75,70],[50,46],[35,20],[65,20]]}};
 let tipo='11', formacion='4-4-2', modo='mover', herramienta='flecha', colorDibujo='#D4AF37', showRival=true, seleccionBanca=null, seleccionCancha=null, asignados={}, rivalPos=[], zoom=1, vestidor=false, dibujos=[], trazoActual=null;
 function initPitch(){let pitch=document.getElementById('pitch');if(pitch&&!pitch.dataset.bancaListener){pitch.dataset.bancaListener='1';pitch.addEventListener('click',e=>{if(e.target.closest('.token')||e.target.closest('.ball')||e.target.id==='drawCanvas')return;if(!seleccionBanca||seleccionCancha)return;let r=pitch.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;x=Math.max(8,Math.min(92,x));y=Math.max(6,Math.min(94,y));let isVest=document.getElementById('estrategiaFS').classList.contains('vestidor');if(isVest){let ox=100-y,oy=x;x=ox;y=oy;}asignados[seleccionBanca]={x,y};let n=jugadores.find(j=>j.id===seleccionBanca);seleccionBanca=null;renderBanca();renderTokens();toast('✅ Entra '+(n?n.nombre:''));});}let sel=document.getElementById('selForm');let keys=Object.keys(FORM[tipo]);sel.innerHTML=keys.map(k=>`<option ${k===formacion?'selected':''}>${esc(k)}</option>`).join('');if(!FORM[tipo][formacion])formacion=keys[0];autoAlinear(false);renderBanca();initCanvas()}
@@ -356,16 +356,9 @@ function parseActs(v){ if(Array.isArray(v)) return v; if(typeof v==='string'){ c
 function cleanFecha(v){ if(!v) return ''; if(v instanceof Date) v=v.toISOString(); const s=String(v); const m=s.match(/^(\d{4}-\d{2}-\d{2})/); if(m && s.length<=10) return m[1]; const d=new Date(s); if(isNaN(d)) return s.slice(0,10); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function cleanPartidos(arr){if(!Array.isArray(arr))return []; return arr.slice(0,200).map(p=>{if(!p||typeof p!=='object')return null; return {id:cleanId(p.id)||Date.now().toString(), fecha:cleanFecha(p.fecha), rival:cleanStr(p.rival,40)||'Rival', gf:cleanNum(p.gf,99), gc:cleanNum(p.gc,99), puntos:fixPts(cleanNum(p.gf,99),cleanNum(p.gc,99),cleanNum(p.puntos,999)), resultado:'', actuaciones:parseActs(p.actuaciones).slice(0,60).map(a=>({jugadorId:cleanId(a.jugadorId), goles:cleanNum(a.goles,99), asist:cleanNum(a.asist,99), amarillas:cleanNum(a.amarillas,99), rojas:cleanNum(a.rojas,99), pj:pjDe(a)})).filter(a=>a.jugadorId)};}).filter(Boolean);}
 function cleanPagos(arr){if(!Array.isArray(arr))return []; return arr.slice(0,500).map(p=>{if(!p||typeof p!=='object')return null; const id=cleanId(p.jugadorId); if(!id)return null; return {id:cleanId(p.id)||Date.now().toString(), jugadorId:id, cantidad:cleanNum(p.cantidad,20), monto:cleanNum(p.monto,99999), fecha:cleanFecha(p.fecha)};}).filter(Boolean);}
-let ultimoErrorNube='';
-function setNube(texto,ok){const el=document.getElementById('nubeStatus'); if(!el)return; el.title=texto; el.style.background=ok?'#16a34a':'#dc2626';}
-window.addEventListener('offline',()=>setNube('Sin conexión',false));
 window.addEventListener('online',()=>{try{cargarDeNube();}catch(e){}});
 async function cargarDeNube(forzado){
-  ultimoErrorNube='';
-  const ok = await cargarDeNubeInterno(forzado);
-  if(ok){ const hh=new Date(); setNube('✅ Sheets conectado · '+jugadores.length+' jugadores · '+partidos.length+' partidos · '+hh.getHours()+':'+String(hh.getMinutes()).padStart(2,'0')+' (toca para recargar)',true); }
-  else { setNube('⛔ '+(ultimoErrorNube||'No se pudo cargar de Sheets')+' — toca para reintentar',false); }
-  return ok;
+  return await cargarDeNubeInterno(forzado);
 }
 async function cargarDeNubeInterno(forzado){
   try{
@@ -374,19 +367,16 @@ async function cargarDeNubeInterno(forzado){
     const txt = await r.text();
     let d;
     try{ d = JSON.parse(txt); }catch(pe){
-      ultimoErrorNube='Respuesta no válida';
-      if(forzado) toast('⛔ No se pudo actualizar. Intenta de nuevo.');
+      if(forzado) toast('No se pudo actualizar');
       return false;
     }
-    if(d && d.error){ ultimoErrorNube=d.error; if(forzado) toast('⛔ No se pudo actualizar. Intenta de nuevo.'); return false; }
+    if(d && d.error){ if(forzado) toast('No se pudo actualizar'); return false; }
     if(!d || !Array.isArray(d.jugadores)){
-      ultimoErrorNube='Sin datos';
-      if(forzado) toast('⛔ No se pudo actualizar. Intenta de nuevo.');
+      if(forzado) toast('No se pudo actualizar');
       return false;
     }
     if(!d.jugadores.length){
-      ultimoErrorNube='Sheets vacio segun la nube (0 jugadores). '+String(d.debug||'');
-      if(forzado) toast('⛔ No hay datos para mostrar.');
+      if(forzado) toast('No hay datos');
       return false;
     }
     const nj=cleanJugadores(d.jugadores);
@@ -400,15 +390,14 @@ async function cargarDeNubeInterno(forzado){
     if(Array.isArray(d.jugadas) && d.jugadas.length) jugadasGuardadas=d.jugadas.slice(0,50);
     safeSet('huastecos_jugadores_v2',jugadores); safeSet('huastecos_partidos_v2',partidos); safeSet('huastecos_pagos',pagos); safeSet('huastecos_jugadas',jugadasGuardadas);
     renderAll(); try{initPitch();}catch(e){}
-    if(forzado) toast('✅ Datos actualizados');
+    if(forzado) toast('Listo ✅');
     return true;
   }catch(e){
-    ultimoErrorNube='No se pudo conectar a Sheets: '+e.message;
-    if(forzado) toast('⛔ Sin conexión.');
+    if(forzado) toast('Sin internet');
     return false;
   }
 }
-function forzarRecargaNube(){ toast('Actualizando…'); cargarDeNube(true); }
+function forzarRecargaNube(){ toast('Cargando...'); cargarDeNube(true); }
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;mostrarInstalar();});
 function estaInstalado(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}
@@ -420,4 +409,3 @@ renderAll();initPitch();setMode('mover');verificarAdminAlCargar();cargarDeNube()
 </script>
 </body>
 </html>
-

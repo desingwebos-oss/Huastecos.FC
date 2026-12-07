@@ -70,6 +70,54 @@ button{font-family:inherit}
 .avatar b{font-size:calc(var(--s,28px)*.38);color:#D4AF37;font-weight:800}
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .jug-link{cursor:pointer;text-decoration:underline;text-decoration-color:#D4AF3766;text-underline-offset:3px}
+
+.fcard-wrap{display:flex;justify-content:center;margin:4px 0 14px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+.fcard{--ink:#4a3708;position:relative;width:236px;height:330px;color:var(--ink);font-family:'Bebas Neue','Arial Narrow',sans-serif;clip-path:polygon(13% 0,87% 0,87% 5%,100% 9%,100% 87%,50% 100%,0 87%,0 9%,13% 5%);background:linear-gradient(160deg,#f6e3a1 0%,#e6c25f 45%,#d9b04a 100%)}
+.fcard:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 40%,transparent 50%),linear-gradient(115deg,transparent 58%,rgba(255,255,255,.22) 66%,transparent 76%);pointer-events:none}
+.fcard:after{content:'';position:absolute;inset:7px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0));clip-path:inherit;pointer-events:none}
+.fc-left{position:absolute;left:22px;top:30px;width:52px;text-align:center}
+.fc-ovr{font-size:46px;line-height:.9;font-weight:700}
+.fc-pos{font-size:22px;line-height:1;margin-top:2px;letter-spacing:1px}
+.fc-sep{width:30px;height:2px;background:var(--ink);opacity:.45;margin:7px auto}
+.fc-flag{width:34px;height:23px;margin:0 auto;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25);background:linear-gradient(90deg,#006847 0 33.3%,#fff 33.3% 66.6%,#ce1126 66.6% 100%)}
+.fc-crest{position:relative;width:50px;height:50px;margin:2px auto 0;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:14px;background:#0a1e4a;color:#D4AF37;border:1.5px solid #D4AF37;overflow:hidden}
+.fc-crest img{width:100%;height:100%;object-fit:cover}
+.fc-photo{position:absolute;left:78px;top:26px;width:140px;height:140px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.fc-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:50%;filter:contrast(1.03)}
+.fc-photo b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;opacity:.55}
+.fc-name{position:absolute;left:14px;right:14px;top:176px;text-align:center;font-size:27px;letter-spacing:1px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-name:after{content:'';display:block;height:1.5px;background:var(--ink);opacity:.35;margin:2px 14px 0}
+.fc-stats{position:absolute;left:30px;right:30px;top:214px;display:grid;grid-template-columns:1fr 1px 1fr;column-gap:10px}
+.fc-stats i{background:var(--ink);opacity:.35;grid-column:2;grid-row:1}.fc-stats .fc-col:nth-of-type(1){grid-column:1;grid-row:1}.fc-stats .fc-col:nth-of-type(2){grid-column:3;grid-row:1}
+.fc-col{display:flex;flex-direction:column;gap:1px}
+.fc-col div{display:flex;gap:6px;align-items:baseline;font-size:22px;line-height:1.15}
+.fc-col b{min-width:24px;text-align:right;font-weight:700}
+.fc-col span{font-size:19px;font-weight:400}
+.fc-dorsal{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:14px;opacity:.6;letter-spacing:1px}
+
+#intro{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at 50% 45%,#10285c 0%,#050c20 60%,#02050f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .7s ease,transform .7s ease}
+#intro.out{opacity:0;transform:scale(1.08);pointer-events:none}
+#intro .beam{position:absolute;top:-30%;left:50%;width:34vmax;height:150%;transform-origin:50% 0;background:linear-gradient(180deg,rgba(255,235,160,.35),rgba(255,235,160,0) 70%);filter:blur(10px);opacity:0;mix-blend-mode:screen}
+#intro .b1{animation:beamIn 2.6s .2s ease-out forwards,sway1 5s ease-in-out infinite}
+#intro .b2{animation:beamIn 2.6s .5s ease-out forwards,sway2 5s ease-in-out infinite}
+@keyframes beamIn{to{opacity:1}}
+@keyframes sway1{0%,100%{transform:translateX(-50%) rotate(-22deg)}50%{transform:translateX(-50%) rotate(-10deg)}}
+@keyframes sway2{0%,100%{transform:translateX(-50%) rotate(22deg)}50%{transform:translateX(-50%) rotate(10deg)}}
+#intro .ring{position:absolute;width:30vmin;height:30vmin;border-radius:50%;border:2px solid rgba(212,175,55,.9);box-shadow:0 0 40px rgba(212,175,55,.5),inset 0 0 40px rgba(212,175,55,.25);opacity:0;animation:ring 1.6s .35s cubic-bezier(.1,.7,.2,1) forwards}
+@keyframes ring{0%{transform:scale(.2);opacity:0}30%{opacity:1}100%{transform:scale(2.6);opacity:0}}
+#intro .crest{position:relative;width:34vmin;height:34vmin;max-width:240px;max-height:240px;border-radius:50%;overflow:hidden;opacity:0;transform:scale(.55);filter:blur(14px);animation:crestIn 1.1s .55s cubic-bezier(.2,.9,.25,1.15) forwards;box-shadow:0 0 60px rgba(212,175,55,.55),0 0 0 3px #D4AF37;background:#0a1e4a;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:48px;color:#D4AF37}
+#intro .crest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro .crest:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-130%);animation:shine 1s 1.45s ease-in-out forwards}
+@keyframes crestIn{to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes shine{to{transform:translateX(130%)}}
+#intro .nm{margin-top:22px;font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,8vw,50px);white-space:nowrap;color:#D4AF37;letter-spacing:.5em;opacity:0;text-shadow:0 0 24px rgba(212,175,55,.6);animation:nmIn 1.3s 1.3s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes nmIn{0%{opacity:0;letter-spacing:.55em}100%{opacity:1;letter-spacing:.14em}}
+#intro .ln{margin-top:12px;height:2px;width:0;background:linear-gradient(90deg,transparent,#D4AF37,transparent);animation:ln 1s 1.8s ease-out forwards}
+@keyframes ln{to{width:min(70vw,320px)}}
+#intro .sp{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffd86b;box-shadow:0 0 8px #ffd86b;opacity:0;animation:spark linear infinite}
+@keyframes spark{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-105vh);opacity:0}}
+#intro .skip{position:absolute;bottom:18px;font-size:11px;letter-spacing:2px;color:rgba(143,176,240,.55)}
+@media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
 .pstat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
 .pstat-grid div{background:#070f24;border:1px solid #1e3a7a;border-radius:10px;padding:8px 2px;text-align:center}
 .pstat-grid b{display:block;font-size:20px;color:#D4AF37}
@@ -151,6 +199,14 @@ canvas.draw{position:absolute;inset:0;width:100%;height:100%;z-index:5;touch-act
 </style>
 </head>
 <body>
+<div id="intro"><div class="beam b1"></div><div class="beam b2"></div><div class="ring"></div><div class="crest">HFC<img src="logo.png" alt="" onerror="this.remove()"></div><div class="nm">HUASTECOS FC</div><div class="ln"></div><div class="skip">TOCA PARA ENTRAR</div></div>
+<script>
+(function(){var el=document.getElementById('intro');if(!el)return;
+for(var i=0;i<26;i++){var d=document.createElement('i');d.className='sp';d.style.left=(Math.random()*100)+'%';d.style.animationDuration=(2.6+Math.random()*2.6)+'s';d.style.animationDelay=(Math.random()*2.2)+'s';d.style.transform='scale('+(.6+Math.random()*1.2)+')';el.appendChild(d);}
+var done=false;function close(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},800)}
+el.addEventListener('click',close);setTimeout(close,3600);})();
+</script>
+
 <div id="installBanner" style="display:none;background:linear-gradient(135deg,#D4AF37,#b8860b);color:#0a1e4a;padding:10px 14px;font-weight:800;font-size:13px;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:200"><span id="installText">📲 Instala Huastecos FC en tu celular</span><span style="display:flex;gap:8px"><button id="installBtn" style="background:#0a1e4a;color:#fff;border:none;border-radius:10px;padding:8px 14px;font-weight:800">Instalar</button><button onclick="document.getElementById('installBanner').style.display='none';try{localStorage.setItem('huastecos_instal_dismiss',Date.now().toString())}catch(e){}" style="background:transparent;border:none;font-weight:900;font-size:16px">✕</button></span></div>
 <div class="header"><div class="header-top"><div class="logo-wrap"><img src="logo.png" class="logo-img" alt="Huastecos FC" onerror="this.style.display='none';document.getElementById('logoFb').style.display='flex'"><div id="logoFb" class="logo-fallback" style="display:none">HFC</div><div class="title-block"><h1>HUASTECOS FC</h1><p><span class="dot-live"></span> DEJATE DE PUTERIAS • TEMPORADA 2026</p></div></div><div style="display:flex;gap:6px"><button class="btn btn-ghost" id="btnAdmin" style="padding:8px 12px;min-height:38px" onclick="openModal('admin')">🔒</button><button class="btn btn-gold" style="padding:8px 12px;min-height:38px" onclick="openModal('addPlayer')">➕ Jugador</button></div></div></div>
 
@@ -252,6 +308,21 @@ function fotoDe(j){
 }
 function iniciales(n){return String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0).toUpperCase()).join('');}
 function avatarHtml(j,size){const f=fotoDe(j);return `<span class="avatar" style="--s:${cleanNum(size||28,200)}px"><b>${esc(iniciales(j.nombre))}</b>${f?`<img src="${escAttr(f)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;}
+function fichaHtml(j,st){
+  const ovr=Math.max(40,Math.min(99,Math.round(60+st.goles*3+st.asist*2+st.pj*1.5-st.am-st.ro*3)));
+  const partes=String(j.nombre||'').trim().split(/\s+/); const ap=(partes.length>1?partes[partes.length-1]:partes[0])||'';
+  const f=fotoDe(j);
+  const foto=`<b>${esc(iniciales(j.nombre))}</b>`+(f?`<img src="${escAttr(f)}" alt="" onerror="this.remove()">`:'');
+  const crest=`<span class="fc-crest">HFC<img src="logo.png" alt="" style="position:absolute;inset:0" onerror="this.remove()"></span>`;
+  const row=(v,l)=>`<div><b>${cleanNum(v,999)}</b><span>${l}</span></div>`;
+  return `<div class="fcard-wrap"><div class="fcard">
+    <div class="fc-left"><div class="fc-ovr">${ovr}</div><div class="fc-pos">${esc(j.pos)}</div><div class="fc-sep"></div>${crest}</div>
+    <div class="fc-photo">${foto}</div>
+    <div class="fc-name">${esc(ap.toUpperCase())}</div>
+    <div class="fc-stats"><div class="fc-col">${row(st.pj,'PJ')}${row(st.goles,'GOL')}${row(st.asist,'AST')}</div><i></i><div class="fc-col">${row(st.goles+st.asist,'G+A')}${row(st.am,'AMA')}${row(st.ro,'ROJ')}</div></div>
+    <div class="fc-dorsal">#${esc(j.dorsal)}</div>
+  </div></div>`;
+}
 function nombreLink(j,txt){return `<span class="jug-link" data-jug-stats="${escAttr(j.id)}" title="${escAttr(j.nombre)}">${esc(txt||nombreCorto(j.nombre))}</span>`;}
 function statsJugador(id){let pj=0,goles=0,asist=0,am=0,ro=0;partidos.forEach(p=>{let a=(p.actuaciones||[]).find(x=>String(x.jugadorId)===String(id));if(a){pj++;goles+=+a.goles||0;asist+=+a.asist||0;am+=+a.amarillas||0;ro+=+a.rojas||0}});return{pj,goles,asist,am,ro}}
 function renderAll(){let totalGoles=jugadores.reduce((s,j)=>s+statsJugador(j.id).goles,0);let totPuntos=partidos.reduce((s,pp)=>s+puntosDe(pp),0);let pctPuntos=partidos.length?Math.round((totPuntos/(partidos.length*3))*100):0;
@@ -286,7 +357,7 @@ function closeEstrategiaTo(t){document.getElementById('estrategiaFS').classList.
 function openModal(type,data=null){const o=document.getElementById('modalOverlay');const tt=document.getElementById('modalTitle');const bd=document.getElementById('modalBody');let html='';
 if(['addPlayer','addPago','addMatch','partidoStats','penales'].includes(type)&&!isAdmin()){type='admin'}
 if(type==='admin'){tt.textContent=isAdmin()?'Admin':'Entrar';html=isAdmin()?`<div style="text-align:center"><div style="font-size:44px">🔓</div><p style="margin:10px 0">Ya puedes editar</p><button class="btn btn-ghost" onclick="cerrarAdmin()">Salir</button></div>`:`<div class="form-group"><label>Clave</label><input id="m_adminKey" type="password" placeholder="Escribe la clave" autocomplete="off"></div><button class="btn btn-gold" style="width:100%" onclick="loginAdmin()">Entrar</button>`}
-if(type==='jugadorStats'){let j=jugadores.find(x=>String(x.id)===String(data)); if(!j){toast('Jugador no encontrado');return;} let st=statsJugador(j.id); tt.textContent=j.nombre; let det=partidos.filter(p=>(p.actuaciones||[]).some(a=>String(a.jugadorId)===String(j.id))).map(p=>{let a=p.actuaciones.find(x=>String(x.jugadorId)===String(j.id));return `<div class="row"><div style="flex:1"><b>${esc(p.rival)} • ${cleanNum(p.gf,99)} - ${cleanNum(p.gc,99)}</b><br><span>${esc(p.fecha)}</span></div><span style="font-size:12px">⚽ ${cleanNum(a.goles,99)} &nbsp;🎯 ${cleanNum(a.asist,99)}${cleanNum(a.amarillas,99)?' &nbsp;🟨 '+cleanNum(a.amarillas,99):''}${cleanNum(a.rojas,99)?' &nbsp;🟥 '+cleanNum(a.rojas,99):''}</span></div>`}).join(''); html=`<div style="text-align:center">${avatarHtml(j,110)}<div style="margin-top:6px"><span class="num-badge">${esc(j.dorsal)}</span>${posBadge(j.pos)}</div></div><div class="pstat-grid"><div><b>${st.pj}</b><span>PJ</span></div><div><b>${st.goles}</b><span>⚽ Goles</span></div><div><b>${st.asist}</b><span>🎯 Asist.</span></div><div><b>${st.am}</b><span>🟨</span></div><div><b>${st.ro}</b><span>🟥</span></div></div>`+(det||'<p style="text-align:center;font-size:12px;color:#8fb0f0">Aún sin partidos registrados.</p>')}
+if(type==='jugadorStats'){let j=jugadores.find(x=>String(x.id)===String(data)); if(!j){toast('Jugador no encontrado');return;} let st=statsJugador(j.id); tt.textContent=j.nombre; let det=partidos.filter(p=>(p.actuaciones||[]).some(a=>String(a.jugadorId)===String(j.id))).map(p=>{let a=p.actuaciones.find(x=>String(x.jugadorId)===String(j.id));return `<div class="row"><div style="flex:1"><b>${esc(p.rival)} • ${cleanNum(p.gf,99)} - ${cleanNum(p.gc,99)}</b><br><span>${esc(p.fecha)}</span></div><span style="font-size:12px">⚽ ${cleanNum(a.goles,99)} &nbsp;🎯 ${cleanNum(a.asist,99)}${cleanNum(a.amarillas,99)?' &nbsp;🟨 '+cleanNum(a.amarillas,99):''}${cleanNum(a.rojas,99)?' &nbsp;🟥 '+cleanNum(a.rojas,99):''}</span></div>`}).join(''); html=fichaHtml(j,st)+(det||'<p style="text-align:center;font-size:12px;color:#8fb0f0">Aún sin partidos registrados.</p>')}
 if(type==='addPlayer'){tt.textContent='Agregar Jugador';html=`<div class="form-group"><label>Nombre</label><input id="m_nombre" placeholder="Ej: Carlos BA" maxlength="40"></div><div class="form-group"><label>Dorsal</label><input id="m_dorsal" type="number" placeholder="10"></div><div class="form-group"><label>Posición</label><select id="m_pos"><option>POR</option><option>DEF</option><option>MED</option><option>DEL</option></select></div><button class="btn btn-gold" style="width:100%" onclick="guardarJugador()">Guardar</button>`}
 if(type==='addMatch'){tt.textContent='Nuevo Partido';html=`<div class="form-group"><label>Fecha</label><input id="m_fecha" type="date" value="${new Date().toISOString().split('T')[0]}"></div><div class="form-group"><label>Rival</label><input id="m_rival" placeholder="Rival" maxlength="40"></div><div class="form-group"><label>Goles a favor</label><input id="m_gf" type="number" value="0"></div><div class="form-group"><label>Goles en contra</label><input id="m_gc" type="number" value="0"></div><div class="form-group" id="m_pen_box" style="display:none"><label>¿Hubo penales?</label><select id="m_pen"><option value="">Sin penales — Empate = 2 pts</option><option value="ganado">Ganamos en penales — 2 pts</option><option value="perdido">Perdimos en penales — 1 pt</option></select></div><button class="btn btn-gold" style="width:100%" onclick="guardarPartido()">Guardar</button>`;setTimeout(()=>{const a=document.getElementById('m_gf'),b=document.getElementById('m_gc'),box=document.getElementById('m_pen_box'),sel=document.getElementById('m_pen');const f=()=>{const eq=a&&b&&a.value!==''&&a.value===b.value;if(box)box.style.display=eq?'block':'none';if(!eq&&sel)sel.value='';};if(a)a.addEventListener('input',f);if(b)b.addEventListener('input',f);f();},0)}
 if(type==='penales'){const p=partidos.find(x=>String(x.id)===String(data));if(!p)return;tt.textContent='Penales — '+p.rival;html=`<div class="form-group"><label>Resultado ${cleanNum(p.gf,99)} - ${cleanNum(p.gc,99)}</label><select id="m_pen_edit"><option value="" ${!p.penales?'selected':''}>Sin penales — 2 pts</option><option value="ganado" ${p.penales==='ganado'?'selected':''}>Ganamos en penales — 2 pts</option><option value="perdido" ${p.penales==='perdido'?'selected':''}>Perdimos en penales — 1 pt</option></select></div><button class="btn btn-gold" style="width:100%" onclick="guardarPenales('${escAttr(p.id)}')">Guardar</button>`}

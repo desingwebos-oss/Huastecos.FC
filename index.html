@@ -1,27 +1,18 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Huastecos FC">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="manifest.json">
+<title>Huastecos F.C - Index</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
 .goles-head{background:transparent;border:none;font-size:11px;font-weight:800;color:#D4AF37;text-align:center;min-height:auto}
 .goles-head span:first-child{text-align:left}
 .goles-row span{text-align:left}
@@ -32,19 +23,6 @@
 .matrix-table td,.matrix-table th{vertical-align:middle;text-align:center;min-width:54px}
 .matrix-table td:first-child,.matrix-table th:first-child{text-align:left;white-space:nowrap}
 .matrix-table .dot{display:block;margin:0 auto}
-</style>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#050914">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Huastecos FC">
-<link rel="apple-touch-icon" href="logo.png">
-<link rel="manifest" href="manifest.json">
-<title>Huastecos FC - Index</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
-<style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 html{background:#050914}
@@ -197,13 +175,13 @@ canvas.draw{position:absolute;inset:0;width:100%;height:100%;z-index:5;touch-act
 </div>
 <div class="controls hide-vestidor">
 <button class="chip on" id="modeMover" onclick="setMode('mover')">👆 Mover</button>
-<button class="chip" id="modeDibujar" onclick="setMode('dibujar')">✏️ Dibujar</button>
-<button class="chip" onclick="setTool('flecha')">➡️ Flecha</button>
-<button class="chip" onclick="setTool('linea')">〰️ Línea</button>
-<button class="chip" onclick="setTool('libre')">✍️ Libre</button>
+<button class="chip" id="modeDibujar" onclick="setMode('dibujar')">✏ Dibujar</button>
+<button class="chip" onclick="setTool('flecha')">➡ Flecha</button>
+<button class="chip" onclick="setTool('linea')">〰 Línea</button>
+<button class="chip" onclick="setTool('libre')">✍ Libre</button>
 <button class="chip" onclick="setTool('borrador')">🧽 Borrador</button>
-<button class="chip" onclick="deshacer()">↩️ Deshacer</button>
-<button class="chip" onclick="borrarDibujo()">🗑️ Borrar dibujo</button>
+<button class="chip" onclick="deshacer()">↩ Deshacer</button>
+<button class="chip" onclick="borrarDibujo()">🗑 Borrar dibujo</button>
 </div>
 <div class="controls hide-vestidor"><span style="font-size:12px;color:#8fb0f0;align-self:center">Color:</span>
 <button class="chip" onclick="setColor('#D4AF37')" style="background:#D4AF37;color:#000">Dorado</button>
@@ -228,11 +206,6 @@ canvas.draw{position:absolute;inset:0;width:100%;height:100%;z-index:5;touch-act
 <div class="toast" id="toast"></div>
 <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-header"><div class="modal-title" id="modalTitle">Huastecos FC</div><button class="modal-close" onclick="closeModal()">✕</button></div><div class="modal-body" id="modalBody"></div></div></div>
 <script>
-/* ===== PARCHE SEGURIDAD Huastecos FC =====
- 1) La clave YA NO se guarda en localStorage. Solo en sessionStorage y solo despues de que el servidor la verifica con action:'checkKey'.
- 2) isAdmin() = sessionStorage + adminVerificado (verificado por servidor). Poner texto en localStorage ya NO te hace admin.
- 3) IMPORTANTE: esto solo funciona si tu Code.gs tambien verifica la clave. Abajo viene el Code.gs. Si no parcheas Code.gs, el frontend solo es cosmetico.
-*/
 const SHEETS_API_URL='https://script.google.com/macros/s/AKfycbxDdC421hE6nph4nxG3URcCT07_dXSFqphgoU1adAlAQByM5F0EMzTDHGTPLFW0WKpqKg/exec';
 function safeParse(key,fallback){try{const v=localStorage.getItem(key);if(!v)return fallback;const p=JSON.parse(v);return Array.isArray(p)?p:fallback;}catch(e){return fallback;}}
 function safeSet(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
@@ -240,21 +213,15 @@ let jugadores=safeParse('huastecos_jugadores_v2',[]);
 let partidos=safeParse('huastecos_partidos_v2',[]);
 let pagos=safeParse('huastecos_pagos',[]);
 let jugadasGuardadas=safeParse('huastecos_jugadas',[]);
-// Acepta estadísticas guardadas con "jugado" (1/0) o con "pj"; existir una actuación = jugó
 function pjDe(a){ if(!a||typeof a!=='object') return false; const v=(a.pj!==undefined)?a.pj:a.jugado; if(v===undefined||v===null||v==='') return true; return v===true||v===1||v==='1'||String(v).toLowerCase()==='true'||String(v).toLowerCase()==='si'; }
 partidos.forEach(p=>{ if(p&&+p.gf===+p.gc&&(+p.puntos||0)<2) p.puntos=2; });
 partidos.forEach(p=>{ if(p&&Array.isArray(p.actuaciones)) p.actuaciones.forEach(a=>{ if(a&&typeof a==='object') a.pj=pjDe(a); }); });
-if(!jugadores.length){jugadores=[{id:'1',nombre:'Carlos BA',dorsal:'1',pos:'POR'},{id:'2',nombre:'Chino',dorsal:'2',pos:'DEF'},{id:'4',nombre:'Flaco',dorsal:'4',pos:'DEF'},{id:'5',nombre:'Huasteco',dorsal:'5',pos:'DEF'},{id:'3',nombre:'Chava',dorsal:'3',pos:'DEF'},{id:'7',nombre:'Moy',dorsal:'7',pos:'MED'},{id:'8',nombre:'Gordo',dorsal:'8',pos:'MED'},{id:'6',nombre:'Mago',dorsal:'6',pos:'MED'},{id:'10',nombre:'Killer',dorsal:'10',pos:'MED'},{id:'9',nombre:'Rayo',dorsal:'9',pos:'DEL'},{id:'11',nombre:'Toro',dorsal:'11',pos:'DEL'},{id:'12',nombre:'Beto',dorsal:'12',pos:'DEF'},{id:'13',nombre:'Pato',dorsal:'13',pos:'MED'},{id:'14',nombre:'Lalo',dorsal:'14',pos:'DEL'}];}
+if(!jugadores.length){jugadores=[{id:'1',nombre:'Carlos Bonifacio',dorsal:'7',pos:'DEF'},{id:'2',nombre:'Braulio Olivera',dorsal:'3',pos:'DEF'},{id:'3',nombre:'Heriberto Martinez',dorsal:'21',pos:'DEL'},{id:'4',nombre:'Omar Feregrino',dorsal:'27',pos:'DEL'},{id:'5',nombre:'Guillermo Garcia',dorsal:'50',pos:'DEL'},{id:'6',nombre:'Eber Meza',dorsal:'1',pos:'POR'},{id:'7',nombre:'Jorge Bonifacio',dorsal:'15',pos:'MED'},{id:'8',nombre:'Brayan Gutierrez',dorsal:'14',pos:'MED'},{id:'9',nombre:'David Santillan',dorsal:'9',pos:'MED'},{id:'10',nombre:'Eduardo Torres',dorsal:'11',pos:'DEF'},{id:'11',nombre:'Alex Rangel',dorsal:'23',pos:'DEL'},{id:'12',nombre:'Jonathan Bonifacio',dorsal:'19',pos:'DEL'},{id:'13',nombre:'Miguel Buenfil',dorsal:'4',pos:'DEF'},{id:'14',nombre:'Marco Olivera',dorsal:'6',pos:'MED'},{id:'15',nombre:'Emanuel Juarez',dorsal:'16',pos:'MED'},{id:'16',nombre:'Eduardo Cacho',dorsal:'10',pos:'MED'},{id:'17',nombre:'Pablo Perez',dorsal:'5',pos:'DEF'},{id:'18',nombre:'Saul Perez',dorsal:'8',pos:'MED'}];}
 const START_DATE=new Date('2026-10-18T12:00:00');
-// PARCHE: sessionStorage, no localStorage. Y flag de verificado.
 let adminKey=''; try{adminKey=sessionStorage.getItem('huastecos_admin_key')||'';}catch(e){adminKey='';}
 let adminVerificado=false;
-// PARCHE V2 - NUNCA confiar en sessionStorage al cargar.
-// Antes: si ponias huastecos_admin_ok='1' en consola ya eras admin sin clave.
-// Ahora: siempre empieza en false. Solo verificarAdminAlCargar() lo pone en true si el SERVIDOR dice ok.
-let adminKeyPendiente = adminKey; // se verifica abajo con el servidor
-adminKey=''; // no usar hasta verificar
-// Migracion: borra la clave vieja insegura si alguien la tenia en localStorage
+let adminKeyPendiente = adminKey;
+adminKey='';
 try{localStorage.removeItem('huastecos_admin_key');}catch(e){}
 function isAdmin(){return adminVerificado && !!adminKey && adminKey.length>=8;}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -270,10 +237,18 @@ function esDemoActual(){ return jugadores.length===14 && partidos.length===0 && 
 let guardadoPendiente=0, sucioLocal=false, ultimoLocalTs=0;
 function fixPts(gf,gc,pt){ gf=+gf||0; gc=+gc||0; pt=+pt||0; if(gf===gc && pt<2) return 2; return pt; }
 function puntosDe(p){ if(!p) return 0; const gf=+p.gf||0, gc=+p.gc||0; if(p.puntos!=null && p.puntos!=='') return fixPts(gf,gc,p.puntos); return gf>gc?3:(gf===gc?2:0); }
-function save(){safeSet('huastecos_jugadores_v2',jugadores);safeSet('huastecos_partidos_v2',partidos);safeSet('huastecos_pagos',pagos);safeSet('huastecos_jugadas',jugadasGuardadas); if(isAdmin() && !esDemoActual()){guardadoPendiente++; ultimoLocalTs=Date.now(); sucioLocal=true; fetch(SHEETS_API_URL,{method:'POST',body:JSON.stringify({key:adminKey,action:'syncAll',jugadores,partidos,pagos,jugadas:jugadasGuardadas})}).then(r=>r.json()).then(d=>{if(d&&d.error){toast('⛔ No se pudo guardar. Intenta de nuevo.'); if(/autorizado/i.test(String(d.error))){adminVerificado=false; try{sessionStorage.removeItem('huastecos_admin_ok');}catch(e){}}} else if(d&&d.ok){sucioLocal=false; toast('✅ Guardado');}}).catch(()=>{toast('⚠️ Sin conexión. Se guardará en cuanto regrese.');}).finally(()=>{guardadoPendiente=Math.max(0,guardadoPendiente-1); ultimoLocalTs=Date.now();});}}
-const FOTOS=[{test:j=>/Carlos/.test(normN(j.nombre))||(String(j.dorsal)==='7'&&/carlos/.test(normN(j.nombre))),src:'fotos/carlos.jpg'}];
+function save(){safeSet('huastecos_jugadores_v2',jugadores);safeSet('huastecos_partidos_v2',partidos);safeSet('huastecos_pagos',pagos);safeSet('huastecos_jugadas',jugadasGuardadas); if(isAdmin() && !esDemoActual()){guardadoPendiente++; ultimoLocalTs=Date.now(); sucioLocal=true; fetch(SHEETS_API_URL,{method:'POST',body:JSON.stringify({key:adminKey,action:'syncAll',jugadores,partidos,pagos,jugadas:jugadasGuardadas})}).then(r=>r.json()).then(d=>{if(d&&d.error){toast('⛔ No se pudo guardar. Intenta de nuevo.'); if(/autorizado/i.test(String(d.error))){adminVerificado=false; try{sessionStorage.removeItem('huastecos_admin_ok');}catch(e){}}} else if(d&&d.ok){sucioLocal=false; toast('✅ Guardado');}}).catch(()=>{toast('⚠ Sin conexión. Se guardará en cuanto regrese.');}).finally(()=>{guardadoPendiente=Math.max(0,guardadoPendiente-1); ultimoLocalTs=Date.now();});}}
+const FOTOS=[
+  {test:j=>normN(j.nombre).includes('carlos bonifacio'), src:'fotos/carlos.jpg'},
+];
 function normN(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-function fotoDe(j){const f=FOTOS.find(x=>{try{return x.test(j)}catch(e){return false}});return f?f.src:'';}
+function fotoDe(j){
+  const manual = FOTOS.find(x=>{try{return x.test(j)}catch(e){return false}});
+  if(manual) return manual.src;
+  if(!j || !j.nombre) return '';
+  const slug = normN(j.nombre).trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  return slug ? `fotos/${slug}.jpg` : '';
+}
 function iniciales(n){return String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0).toUpperCase()).join('');}
 function avatarHtml(j,size){const f=fotoDe(j);return `<span class="avatar" style="--s:${cleanNum(size||28,200)}px"><b>${esc(iniciales(j.nombre))}</b>${f?`<img src="${escAttr(f)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;}
 function nombreLink(j,txt){return `<span class="jug-link" data-jug-stats="${escAttr(j.id)}" title="${escAttr(j.nombre)}">${esc(txt||nombreCorto(j.nombre))}</span>`;}
@@ -282,12 +257,11 @@ function renderAll(){let totalGoles=jugadores.reduce((s,j)=>s+statsJugador(j.id)
 document.getElementById('statsBar').innerHTML=[['JUGADORES',jugadores.length,'👥',100],['PARTIDOS',partidos.length,'📅',partidos.length?100:0],['GOLES',totalGoles,'⚽',Math.min(100,totalGoles*10)],['PUNTOS',totPuntos,'🏆',pctPuntos]].map(x=>`<div class="stat-card"><div class="stat-top"><span class="stat-label">${esc(x[0])}</span><span>${esc(x[2])}</span></div><div class="stat-value">${cleanNum(x[1],9999)}</div><div class="stat-bar"><i style="width:${cleanNum(x[3],100)}%"></i></div></div>`).join('');
 let sorted=[...jugadores].sort((a,b)=>statsJugador(b.id).goles-statsJugador(a.id).goles);
 document.getElementById('tablaBody').innerHTML=sorted.map(j=>{let s=statsJugador(j.id);return `<tr><td><span class="num-badge">${esc(j.dorsal)}</span>${avatarHtml(j,26)}${nombreLink(j)}</td><td>${posBadge(j.pos)}</td><td>${s.pj}</td><td>${s.goles}</td><td>${s.asist}</td><td>${s.am}</td><td>${s.ro}</td></tr>`}).join('')||'<tr><td colspan="7">Sin jugadores</td></tr>';
-document.getElementById('playersList').innerHTML=jugadores.map(j=>`<div class="row"><span class="num-badge">${esc(j.dorsal)}</span>${avatarHtml(j,38)}<div style="flex:1"><b>${nombreLink(j)}</b><br>${posBadge(j.pos)}</div><button class="btn btn-ghost btn-small" data-del-jugador="${escAttr(j.id)}">🗑️</button></div>`).join('');
-document.getElementById('matchesList').innerHTML=partidos.map(p=>`<div class="row"><div style="flex:1"><b>${esc(p.rival)} • ${cleanNum(p.gf,99)} - ${cleanNum(p.gc,99)}</b><br><span>${esc(p.fecha)} • ${puntosDe(p)} pts</span></div><button class="btn btn-blue btn-small" data-stats-partido="${escAttr(p.id)}">Anotar Goles</button><button class="btn btn-ghost btn-small" data-del-partido="${escAttr(p.id)}">🗑️</button></div>`).join('')||'Sin partidos. Agrega el del domingo.';
+document.getElementById('playersList').innerHTML=jugadores.map(j=>`<div class="row"><span class="num-badge">${esc(j.dorsal)}</span>${avatarHtml(j,38)}<div style="flex:1"><b>${nombreLink(j)}</b><br>${posBadge(j.pos)}</div><button class="btn btn-ghost btn-small" data-del-jugador="${escAttr(j.id)}">🗑</button></div>`).join('');
+document.getElementById('matchesList').innerHTML=partidos.map(p=>`<div class="row"><div style="flex:1"><b>${esc(p.rival)} • ${cleanNum(p.gf,99)} - ${cleanNum(p.gc,99)}</b><br><span>${esc(p.fecha)} • ${puntosDe(p)} pts</span></div><button class="btn btn-blue btn-small" data-stats-partido="${escAttr(p.id)}">Anotar Goles</button><button class="btn btn-ghost btn-small" data-del-partido="${escAttr(p.id)}">🗑</button></div>`).join('')||'Sin partidos. Agrega el del domingo.';
 renderPagos();}
 function getDomingos(n){let a=[];for(let i=0;i<n;i++){let d=new Date(START_DATE);d.setDate(START_DATE.getDate()+i*7);a.push(d)}return a}
-function renderPagos(){let dom=getDomingos(20);let h=`<table class="matrix-table"><tr><th>Jugador</th>${dom.map(d=>`<th>${esc(d.toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit'}))}</th>`).join('')}</tr>`;jugadores.forEach(j=>{h+='<tr><td>'+avatarHtml(j,22)+nombreLink(j,j.nombre)+'</td>';for(let i=0;i<20;i++){let paid=pagos.filter(p=>String(p.jugadorId)===String(j.id)).reduce((s,p)=>s+(+p.cantidad||0),0)>i;h+=`<td><span class="dot ${paid?'green':'red'}" data-pago="${escAttr(j.id)}" data-idx="${i}"></span></td>`}h+='</tr>'});h+='</table>';document.getElementById('matrizWrap').innerHTML=h;document.getElementById('pagosList').innerHTML=pagos.slice(-6).reverse().map(p=>{let j=jugadores.find(x=>String(x.id)===String(p.jugadorId));return `<div class="row"><div style="flex:1"><b>${j?esc(nombreCorto(j.nombre)):'Jugador'} • ${cleanNum(p.cantidad,20)} domingos</b><br><span>${esc(p.fecha||'')}</span></div><button class="btn btn-ghost btn-small" data-del-pago="${escAttr(p.id)}">🗑️</button></div>`}).join('')||'Sin pagos.'}
-// Delegacion: ya NO hay onclick="borrarJugador('...')" con id inyectable. Todo por data-* y cleanId()
+function renderPagos(){let dom=getDomingos(20);let h=`<table class="matrix-table"><tr><th>Jugador</th>${dom.map(d=>`<th>${esc(d.toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit'}))}</th>`).join('')}</tr>`;jugadores.forEach(j=>{h+='<tr><td>'+avatarHtml(j,22)+nombreLink(j,j.nombre)+'</td>';for(let i=0;i<20;i++){let paid=pagos.filter(p=>String(p.jugadorId)===String(j.id)).reduce((s,p)=>s+(+p.cantidad||0),0)>i;h+=`<td><span class="dot ${paid?'green':'red'}" data-pago="${escAttr(j.id)}" data-idx="${i}"></span></td>`}h+='</tr>'});h+='</table>';document.getElementById('matrizWrap').innerHTML=h;document.getElementById('pagosList').innerHTML=pagos.slice(-6).reverse().map(p=>{let j=jugadores.find(x=>String(x.id)===String(p.jugadorId));return `<div class="row"><div style="flex:1"><b>${j?esc(nombreCorto(j.nombre)):'Jugador'} • ${cleanNum(p.cantidad,20)} domingos</b><br><span>${esc(p.fecha||'')}</span></div><button class="btn btn-ghost btn-small" data-del-pago="${escAttr(p.id)}">🗑</button></div>`}).join('')||'Sin pagos.'}
 document.addEventListener('click',e=>{
   const bJug=e.target.closest('[data-jug-stats]'); if(bJug){openModal('jugadorStats',cleanId(bJug.dataset.jugStats));return;}
   const bSaveStats=e.target.closest('[data-guardar-stats]'); if(bSaveStats){guardarStats(cleanId(bSaveStats.dataset.guardarStats)); return;}
@@ -328,12 +302,10 @@ async function verificarAdminAlCargar(){
       try{sessionStorage.setItem('huastecos_admin_key',adminKey); sessionStorage.setItem('huastecos_admin_ok','1');}catch(e){}
       const b=document.getElementById('btnAdmin'); if(b) b.textContent='🔓';
     } else {
-      // Clave falsa / inyeccion / sessionStorage falsificado -> fuera
       adminKey=''; adminVerificado=false;
       try{sessionStorage.removeItem('huastecos_admin_key'); sessionStorage.removeItem('huastecos_admin_ok');}catch(e){}
     }
   }catch(e){
-    // Sin internet: NO dejar entrar como admin. Queda como visitante hasta que haya conexion.
     adminKey=''; adminVerificado=false;
   }
 }
@@ -367,7 +339,7 @@ function getPos(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.l
 document.addEventListener('pointerdown',e=>{if(!document.getElementById('estrategiaFS').classList.contains('show'))return;if(e.target!==canvas)return;if(modo!=='dibujar')return;drawing=true;last=getPos(e);trazoActual={tipo:herramienta,color:colorDibujo,w:4,pts:[last]}});
 document.addEventListener('pointermove',e=>{if(!drawing)return;let p=getPos(e);trazoActual.pts.push(p);redraw();let tmp=[...dibujos,trazoActual];let old=dibujos;dibujos=tmp;redraw();dibujos=old;});
 document.addEventListener('pointerup',()=>{if(drawing&&trazoActual){dibujos.push(trazoActual);redraw()}drawing=false;trazoActual=null;});
-function setMode(m){modo=m;document.getElementById('modeMover').classList.toggle('on',m==='mover');document.getElementById('modeDibujar').classList.toggle('on',m==='dibujar');document.getElementById('drawCanvas').style.pointerEvents=m==='dibujar'?'auto':'none';toast(m==='mover'?'👆 Modo Mover':'✏️ Modo Dibujar')}
+function setMode(m){modo=m;document.getElementById('modeMover').classList.toggle('on',m==='mover');document.getElementById('modeDibujar').classList.toggle('on',m==='dibujar');document.getElementById('drawCanvas').style.pointerEvents=m==='dibujar'?'auto':'none';toast(m==='mover'?'👆 Modo Mover':'✏ Modo Dibujar')}
 function setTool(t){herramienta=t;toast('Herramienta: '+t)} function setColor(c){colorDibujo=c;toast('Color cambiado')} function deshacer(){dibujos.pop();redraw()} function borrarDibujo(){dibujos=[];redraw();toast('Dibujo borrado')} function jugadaRapida(tipoJ){dibujos=[];if(tipoJ==='salida')dibujos=[{tipo:'flecha',color:'#D4AF37',w:4,pts:[{x:50,y:88},{x:30,y:70},{x:30,y:50}]},{tipo:'flecha',color:'#38bdf8',w:4,pts:[{x:50,y:88},{x:70,y:70},{x:70,y:50}]}];if(tipoJ==='presion')dibujos=[{tipo:'flecha',color:'#ef4444',w:4,pts:[{x:30,y:30},{x:45,y:12}]},{tipo:'flecha',color:'#ef4444',w:4,pts:[{x:70,y:30},{x:55,y:12}]}];if(tipoJ==='contra')dibujos=[{tipo:'flecha',color:'#D4AF37',w:5,pts:[{x:50,y:70},{x:50,y:30},{x:65,y:12}]}];if(tipoJ==='corner')dibujos=[{tipo:'flecha',color:'#D4AF37',w:4,pts:[{x:8,y:8},{x:50,y:22}]},{tipo:'flecha',color:'#fff',w:4,pts:[{x:50,y:22},{x:50,y:12}]}];redraw();toast('Jugada lista')}
 function setZoom(v){zoom=Math.max(1,Math.min(2.5,v));document.getElementById('pitchZoom').style.transform=`scale(${zoom})`;document.getElementById('pitchZoom').style.width=(100/zoom)+'%';document.getElementById('zoomLabel').textContent=Math.round(zoom*100)+'%';document.getElementById('zoomRange').value=Math.round(zoom*100);setTimeout(resizeCanvas,200)}
 function zoomBy(d){setZoom(zoom+d)} let pinchDist=0,pinchZoom=1;
@@ -379,14 +351,11 @@ function toggleFullscreen(){let fs=document.getElementById('estrategiaFS');if(do
 function exportJPG(){let pitch=document.getElementById('pitch');let w=900,h=1350;let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d');for(let i=0;i<14;i++){x.fillStyle=i%2?'#1f7a3a':'#2e9e4f';x.fillRect(0,i*h/14,w,h/14)}x.strokeStyle='#fff';x.lineWidth=4;x.strokeRect(4,4,w-8,h-8);x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();x.beginPath();x.arc(w/2,h/2,110,0,Math.PI*2);x.stroke();x.strokeRect(w*0.18,0,w*0.64,h*0.16);x.strokeRect(w*0.18,h-h*0.16,w*0.64,h*0.16);dibujos.forEach(d=>{x.strokeStyle=d.color;x.lineWidth=6;x.beginPath();d.pts.forEach((pt,i)=>{let px=pt.x/100*w,py=pt.y/100*h;if(i===0)x.moveTo(px,py);else x.lineTo(px,py)});x.stroke()});Object.entries(asignados).forEach(([id,p])=>{let j=jugadores.find(x=>String(x.id)===String(id));if(!j)return;let px=p.x/100*w,py=p.y/100*h;x.fillStyle='#0a1e4a';x.beginPath();x.arc(px,py,32,0,Math.PI*2);x.fill();x.strokeStyle='#D4AF37';x.lineWidth=4;x.stroke();x.fillStyle='#fff';x.font='bold 26px Inter';x.textAlign='center';x.fillText(j.dorsal,px,py+8);x.fillStyle='#000';x.font='bold 18px Inter';x.fillText(j.nombre,px,py+52)});x.fillStyle='#fff';x.font='900 36px Bebas Neue';x.textAlign='center';x.fillText('HUASTECOS FC • '+formacion+' • '+(document.getElementById('selEstilo')?.value||'Posesión'),w/2,36);let a=document.createElement('a');a.download='huastecos-estrategia.jpg';a.href=c.toDataURL('image/jpeg',0.92);a.click();toast('✅ JPG exportado')}
 window.addEventListener('resize',()=>{if(document.getElementById('estrategiaFS').classList.contains('show'))resizeCanvas()});
 document.getElementById('statsBar').addEventListener('scroll',e=>{let idx=Math.round(e.target.scrollLeft/(e.target.scrollWidth/4));document.querySelectorAll('#statsDots i').forEach((d,i)=>d.classList.toggle('on',i===idx))});
-// PARCHE: valida TODO lo que baja de la nube antes de usarlo
 function cleanJugadores(arr){if(!Array.isArray(arr))return null; return arr.slice(0,60).map(j=>{if(!j||typeof j!=='object')return null; const id=cleanId(j.id); if(!id)return null; return {id, nombre:cleanStr(j.nombre,40)||'Jugador', dorsal:String(cleanNum(j.dorsal,99)), pos:grupoPos(j.pos), posDetalle:cleanStr(j.posDetalle||j.pos,20)};}).filter(Boolean);}
 function parseActs(v){ if(Array.isArray(v)) return v; if(typeof v==='string'){ const t=v.trim(); if(!t) return []; try{ const r=JSON.parse(t); return Array.isArray(r)?r:[]; }catch(e){ return []; } } return []; }
 function cleanFecha(v){ if(!v) return ''; if(v instanceof Date) v=v.toISOString(); const s=String(v); const m=s.match(/^(\d{4}-\d{2}-\d{2})/); if(m && s.length<=10) return m[1]; const d=new Date(s); if(isNaN(d)) return s.slice(0,10); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function cleanPartidos(arr){if(!Array.isArray(arr))return []; return arr.slice(0,200).map(p=>{if(!p||typeof p!=='object')return null; return {id:cleanId(p.id)||Date.now().toString(), fecha:cleanFecha(p.fecha), rival:cleanStr(p.rival,40)||'Rival', gf:cleanNum(p.gf,99), gc:cleanNum(p.gc,99), puntos:fixPts(cleanNum(p.gf,99),cleanNum(p.gc,99),cleanNum(p.puntos,999)), resultado:'', actuaciones:parseActs(p.actuaciones).slice(0,60).map(a=>({jugadorId:cleanId(a.jugadorId), goles:cleanNum(a.goles,99), asist:cleanNum(a.asist,99), amarillas:cleanNum(a.amarillas,99), rojas:cleanNum(a.rojas,99), pj:pjDe(a)})).filter(a=>a.jugadorId)};}).filter(Boolean);}
 function cleanPagos(arr){if(!Array.isArray(arr))return []; return arr.slice(0,500).map(p=>{if(!p||typeof p!=='object')return null; const id=cleanId(p.jugadorId); if(!id)return null; return {id:cleanId(p.id)||Date.now().toString(), jugadorId:id, cantidad:cleanNum(p.cantidad,20), monto:cleanNum(p.monto,99999), fecha:cleanFecha(p.fecha)};}).filter(Boolean);}
-// V3 - FIX: ya no compara solo por cantidad. Compara CONTENIDO.
-// Si tu Sheets tiene 14 jugadores con otros nombres, antes no los cargaba porque 14==14.
 let ultimoErrorNube='';
 function setNube(texto,ok){const el=document.getElementById('nubeStatus'); if(!el)return; el.title=texto; el.style.background=ok?'#16a34a':'#dc2626';}
 window.addEventListener('offline',()=>setNube('Sin conexión',false));
@@ -409,7 +378,6 @@ async function cargarDeNubeInterno(forzado){
       if(forzado) toast('⛔ No se pudo actualizar. Intenta de nuevo.');
       return false;
     }
-    // sin letreros, solo carga silenciosa
     if(d && d.error){ ultimoErrorNube=d.error; if(forzado) toast('⛔ No se pudo actualizar. Intenta de nuevo.'); return false; }
     if(!d || !Array.isArray(d.jugadores)){
       ultimoErrorNube='Sin datos';
@@ -423,11 +391,9 @@ async function cargarDeNubeInterno(forzado){
     }
     const nj=cleanJugadores(d.jugadores);
     const np=cleanPartidos(d.partidos||[]);
-    // Si la nube no trae actuaciones de un partido, conserva las locales (evita perder goles/asistencias)
     np.forEach(p=>{ if(!p.actuaciones.length){ const l=partidos.find(x=>String(x.id)===String(p.id)); if(l&&Array.isArray(l.actuaciones)&&l.actuaciones.length) p.actuaciones=l.actuaciones; } });
     const npa=cleanPagos(d.pagos||[]);
     if(!nj.length){ if(forzado) toast('⛔ No hay datos para mostrar.'); return false; }
-    // Comparar por CONTENIDO, no por cantidad
     const mismo = JSON.stringify(nj)===JSON.stringify(jugadores) && JSON.stringify(np)===JSON.stringify(partidos);
     if(mismo && !forzado) return true;
     jugadores=nj; partidos=np; pagos=npa;
@@ -454,3 +420,4 @@ renderAll();initPitch();setMode('mover');verificarAdminAlCargar();cargarDeNube()
 </script>
 </body>
 </html>
+
